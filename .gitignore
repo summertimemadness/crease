@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+/dist/
+/deck/resources/engine/
+/deck/resources/luatools/luajit*
+/deck/resources/luatools/jit/
+*.c26pack
+.crease/

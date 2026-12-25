@@ -1,0 +1,61 @@
+Extra Cover — Cricket 26 mod customizer
+Copyright (C) 2026 Asit Joshi
+
+The Extra Cover engine (C26Customizer.Cli.exe) is free software under the GNU
+General Public License, version 3 or later. See LICENSE for the full text and
+LICENSING.md for which parts of Extra Cover it covers. The Extra Cover desktop
+application and Pack Studio are proprietary.
+
+
+CREDIT
+───────────────────────────────────────────────────────────────────────────────
+
+Blobset-Tools — https://github.com/Wouldubeinta/Blobset-Tools
+Copyright (C) Wouldubeinta. Licensed under GPL-3.0.
+
+The engine's support for Cricket 26's BlobsetV4 files was developed with
+reference to Blobset-Tools, which documented the format. The engine is released
+under GPL-3.0-or-later. Blobset-Tools itself is not included in any Extra Cover
+download.
+
+
+THIRD-PARTY COMPONENTS
+───────────────────────────────────────────────────────────────────────────────
+
+Each remains under its own licence; licence files ship alongside where the
+licence requires it.
+
+  Electron and Chromium        MIT and others (LICENSE.electron.txt,
+                               LICENSES.chromium.html in the app folder)
+  electron-updater, js-yaml    MIT
+  yauzl                        MIT
+  winreg                       BSD-2-Clause
+  React 18                     MIT
+  .NET runtime                 MIT
+  ZstdSharp.Port               MIT
+  Manrope, JetBrains Mono      SIL Open Font License 1.1
+
+Pack Studio also includes vgmstream and the audio libraries it uses, among them
+FFmpeg and mpg123 under the GNU LGPL 2.1. See deps\THIRD-PARTY-NOTICES.txt in
+Pack Studio's folder.
+
+
+WHAT THESE LICENCES DO NOT COVER
+───────────────────────────────────────────────────────────────────────────────
+
+Cricket 26 and everything inside it. The textures, audio and other assets in
+your game install belong to Big Ant Studios and their licensors. They are on
+your disk because you bought the game, and nothing here gives you any right to
+redistribute them. No asset from the game is included in any Extra Cover
+download.
+
+Third-party marks. Team badges, sponsor logos and competition marks that appear
+in the game are trademarks of their owners. Recreating one and publishing it in
+a pack is a trademark problem that no software licence can fix.
+
+The name "Extra Cover" and its logo. These identify this project and are not
+licensed under the GPL or any other licence here. A fork of the engine must use
+a different name and logo.
+
+Extra Cover is an independent fan project. It is not affiliated with or
+endorsed by Big Ant Studios or the makers of Cricket 26.

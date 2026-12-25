@@ -1,0 +1,18 @@
+<!-- Modified for Crease Linux, 2026-12-25. GPL-3.0-or-later. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>C26Customizer.Cli</RootNamespace>
+    <AssemblyName>Crease</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../BlobsetEngine/C26Customizer.BlobsetEngine.csproj" />
+  </ItemGroup>
+</Project>

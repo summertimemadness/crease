@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>C26Customizer.Cli</RootNamespace>
+    <AssemblyName>C26Customizer.Cli</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!--
+    A self-contained publish ships its own copy of the .NET runtime, and Windows
+    Update never patches that copy. Left alone, the bundled patch is whatever the
+    building machine's SDK happens to know. Pinned so every release carries a
+    known, current runtime; bump it with each .NET servicing release (check
+    microsoft.netcore.app.runtime.win-x64 on nuget.org).
+  -->
+  <!-- Scoped to Microsoft.NETCore.App: RuntimeFrameworkVersion would also be
+       applied to the Windows SDK projection package, which has no 10.0.x. -->
+  <ItemGroup Condition="'$(SelfContained)' == 'true'">
+    <KnownFrameworkReference Update="Microsoft.NETCore.App" LatestRuntimeFrameworkVersion="10.0.12" />
+  </ItemGroup>
+
+  <!--
+    The single-file exe is what ships. DebugType=none keeps the build machine's
+    PDB path out of it (a portable PDB leaves its full path in the exe), and
+    compression keeps it under half the size. Set here rather than on each
+    publish command so every build of the sidecar comes out the same.
+  -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <DebugType>none</DebugType>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BlobsetEngine\C26Customizer.BlobsetEngine.csproj" />
+  </ItemGroup>
+
+</Project>
