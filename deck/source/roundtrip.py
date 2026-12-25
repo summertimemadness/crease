@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as folder:
     mod=root/'pack'
     plan=root/'plan'
     mod.mkdir()
-    backup.mkdir()
+    # Leave the backup directory absent to exercise first install.
     chunk=root/'ab'/'1234567890abcd'
     chunk.parent.mkdir()
     def run(*argv):
@@ -38,6 +38,7 @@ with tempfile.TemporaryDirectory() as folder:
         (mod/'manifest.json').write_text(json.dumps(dict(id='test',files=[dict(src=src,dest='m3mp/'+anchor+'/'+target)])))
         plan.write_text(json.dumps(dict(apply=[dict(tag='test',preset=str(mod))])))
         result=run('switch','--plan',plan)
+        assert backup.is_dir()
         assert chunk.read_bytes()!=original
         (backup/'apply-journal.json').unlink()
         plan.write_text(json.dumps(dict(remove=[dict(tag='test',entries=result['applied']['test'])])))

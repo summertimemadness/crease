@@ -411,6 +411,8 @@ public static partial class BlobsetEngineV4
     /// </summary>
     private static void RequireFreeSpace(string gameDir, string backupPath, long stageBytes, long backupBytes)
     {
+        // Linux queries free space on the directory itself. Both apply and switch can be first.
+        Directory.CreateDirectory(backupPath);
         const long Margin = 64L * 1024 * 1024;
         try
         {
